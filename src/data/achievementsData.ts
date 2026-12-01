@@ -104,16 +104,16 @@ export const initialAchievements: Achievement[] = [
   {
     id: 'competition-koongya-roblox-2026',
     category: 'COMPETITION',
-    categoryLabel: '공모전 진행',
+    categoryLabel: '출품 완료',
     title: '쿵야 IP를 활용한 로블록스 게임 콘텐츠 제작 공모전',
     organization: '넷마블 MNB',
     date: '2026',
     isOngoing: true,
     year: 2026,
     order: 5,
-    statusBadges: ['게임 제작 중'],
+    statusBadges: ['결과 발표 대기'],
     description:
-      '넷마블의 쿵야 IP를 활용한 로블록스 게임 콘텐츠 제작 공모전 참가 신청 완료 및 출품작 제작 중',
+      '넷마블의 쿵야 IP를 활용한 로블록스 게임 콘텐츠 제작 공모전으로, 게임 개발 및 출품작 제출 완료 후 심사 결과 발표 대기 중',
     articleUrl:
       'https://www.wevity.com/?c=find&s=1&gub=3&cidx=33&sp=contents&gbn=viewok&gp=1&ix=110895',
     articleLabel: '공모전 안내 보기',

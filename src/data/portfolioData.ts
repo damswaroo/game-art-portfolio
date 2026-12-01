@@ -509,6 +509,85 @@ export const projectsData: Project[] = [
     },
   },
   {
+    id: 'dont-get-cooked-koongya',
+    slug: 'dont-get-cooked-koongya',
+    title: "Don't get cooked, Koongya!",
+    subtitle: projectIntrosData['dont-get-cooked-koongya'],
+    kicker: 'Roblox Asymmetric Survival',
+    category: 'Game Art',
+    subCategory: '기획 / 게임 아트 / UI 디자인',
+    genre: '1:5 비대칭 멀티플레이 서바이벌',
+    platform: 'Roblox',
+    ip: '넷마블 「쿵야 레스토랑즈」',
+    developmentStage: '개발 완료',
+    period: '2026.11',
+    tools: ['Adobe Illustrator', 'Generative AI', 'Roblox Studio'],
+    thumbnailBadges: [
+      { label: '넷마블 NMB 공모전', type: 'activity' },
+    ],
+    video: projectVideosData['dont-get-cooked-koongya'],
+    prototypeVideos: projectVideosData['dont-get-cooked-koongya']?.videos || [],
+    externalLinks: [
+      {
+        label: 'Roblox 게임 페이지',
+        url: 'https://www.roblox.com/share?code=ac33c104c7020245a54abcacc3489820&type=ExperienceDetails&stamp=1796152388950',
+      },
+    ],
+    team: '2인 팀(개발 1, 아트1)',
+    roleScope: '게임 기획 · 게임 아트 · UI 디자인',
+    contributionRate: 40,
+    summary: projectIntrosData['dont-get-cooked-koongya'],
+    overview: {
+      purpose:
+        '넷마블의 「쿵야 레스토랑즈」 IP를 활용하여 Roblox 플랫폼에서 개발한 1:5 비대칭 멀티플레이 서바이벌 게임입니다.',
+      background: [
+        '넷마블의 「쿵야 레스토랑즈」 IP를 활용하여 Roblox 플랫폼에서 개발한 1:5 비대칭 멀티플레이 서바이벌 게임입니다.',
+        '한 명의 셰프와 다섯 명의 쿵야가 각각 추격자와 생존자로 나뉘어 서로 다른 목표를 달성하기 위해 경쟁합니다.',
+        '셰프는 쿵야를 추격하고 붙잡아 요리를 완성해야 하며, 쿵야는 셰프의 추격을 피해 살아남거나 동료를 구조하고 탈출해야 합니다.',
+        '역할별 고유 스킬, 가스 밸브 조작, 특선 재료 수집 등의 시스템을 통해 다양한 전략적 플레이가 가능하도록 기획했습니다.',
+        '게임 기획부터 게임 아트, UI 디자인, 아이콘 제작 및 3D 에셋 모델링까지 전반에 참여하여 개발을 완료했습니다.',
+      ].join('\n\n'),
+      keyThemes: [
+        'Asymmetric Survival',
+        '1v5 Multiplayer',
+        'Chase & Escape',
+        'Team Cooperation',
+        'Casual Cartoon Aesthetics',
+      ],
+      platform: 'Roblox',
+    },
+    myRole: {
+      roleTitle: '게임 기획 · 게임 아트 · UI 디자인 · 아이콘 제작 · 3D 에셋 모델링',
+      directResponsibilities: [
+        '게임 기획',
+        '게임 아트',
+        'UI 디자인',
+        '아이콘 제작',
+        '3D 에셋 모델링',
+      ],
+      collaborationProcess:
+        '2인 팀(개발 1, 아트 1) 체제로 협업하며 게임 기획부터 게임 아트, UI 디자인, 아이콘 제작 및 3D 에셋 모델링까지 전반을 담당하여 개발을 완료했습니다.',
+      individualContribution:
+        '게임 기획, 게임 아트, UI 디자인, 아이콘 제작, 3D 에셋 모델링 담당 (40% 프로젝트 기여)',
+    },
+    visualGallery: dontGetCookedKoongyaVisualGallery,
+    projectAchievements: [],
+    developmentStatus: {
+      currentStatus: '개발 완료',
+      currentDescription:
+        '게임 시스템과 콘텐츠, UI 디자인, 아이콘 및 3D 에셋 제작 등 전반적인 게임 개발을 완료했습니다.',
+      upcomingMilestone: '',
+      roadmap: [],
+    },
+    process: [],
+    deliverables: [],
+    reflection: {
+      problemSolved: '',
+      learnings: '',
+      futureImprovements: '',
+    },
+  },
+  {
     id: 'tales-unwritten',
     slug: 'tales-unwritten',
     title: 'TALES UNWRITTEN',
@@ -696,85 +775,6 @@ export const projectsData: Project[] = [
         '신기술(컴퓨터 비전)이 도입된 게임일수록, 기술 자체를 과시하는 복잡한 UI보다 플레이어가 인지 부하 없이 자연스럽게 직관적으로 받아들일 수 있는 미니멀한 인터페이스가 핵심임을 확인했습니다.',
       futureImprovements:
         '시선 추적(Eye-tracking) 센서 데이터와 연계하여 플레이어가 바라보고 있는 NPC에게만 감정 선택지가 발동되는 2차 프로토타입을 준비하고 있습니다.',
-    },
-  },
-  {
-    id: 'dont-get-cooked-koongya',
-    slug: 'dont-get-cooked-koongya',
-    title: "Don't get cooked, Koongya!",
-    subtitle: projectIntrosData['dont-get-cooked-koongya'],
-    kicker: 'Roblox Asymmetric Survival',
-    category: 'Game Art',
-    subCategory: '기획 / 게임 아트 / UI 디자인',
-    genre: '1:5 비대칭 멀티플레이 서바이벌',
-    platform: 'Roblox',
-    ip: '넷마블 「쿵야 레스토랑즈」',
-    developmentStage: '개발 완료',
-    period: '2026.11',
-    tools: ['Adobe Illustrator', 'Generative AI', 'Roblox Studio'],
-    thumbnailBadges: [
-      { label: '넷마블 NMB 공모전', type: 'activity' },
-    ],
-    video: projectVideosData['dont-get-cooked-koongya'],
-    prototypeVideos: projectVideosData['dont-get-cooked-koongya']?.videos || [],
-    externalLinks: [
-      {
-        label: 'Roblox 게임 페이지',
-        url: 'https://www.roblox.com/share?code=ac33c104c7020245a54abcacc3489820&type=ExperienceDetails&stamp=1796152388950',
-      },
-    ],
-    team: '2인 팀(개발 1, 아트1)',
-    roleScope: '게임 기획 · 게임 아트 · UI 디자인',
-    contributionRate: 40,
-    summary: projectIntrosData['dont-get-cooked-koongya'],
-    overview: {
-      purpose:
-        '넷마블의 「쿵야 레스토랑즈」 IP를 활용하여 Roblox 플랫폼에서 개발한 1:5 비대칭 멀티플레이 서바이벌 게임입니다.',
-      background: [
-        '넷마블의 「쿵야 레스토랑즈」 IP를 활용하여 Roblox 플랫폼에서 개발한 1:5 비대칭 멀티플레이 서바이벌 게임입니다.',
-        '한 명의 셰프와 다섯 명의 쿵야가 각각 추격자와 생존자로 나뉘어 서로 다른 목표를 달성하기 위해 경쟁합니다.',
-        '셰프는 쿵야를 추격하고 붙잡아 요리를 완성해야 하며, 쿵야는 셰프의 추격을 피해 살아남거나 동료를 구조하고 탈출해야 합니다.',
-        '역할별 고유 스킬, 가스 밸브 조작, 특선 재료 수집 등의 시스템을 통해 다양한 전략적 플레이가 가능하도록 기획했습니다.',
-        '게임 기획부터 게임 아트, UI 디자인, 아이콘 제작 및 3D 에셋 모델링까지 전반에 참여하여 개발을 완료했습니다.',
-      ].join('\n\n'),
-      keyThemes: [
-        'Asymmetric Survival',
-        '1v5 Multiplayer',
-        'Chase & Escape',
-        'Team Cooperation',
-        'Casual Cartoon Aesthetics',
-      ],
-      platform: 'Roblox',
-    },
-    myRole: {
-      roleTitle: '게임 기획 · 게임 아트 · UI 디자인 · 아이콘 제작 · 3D 에셋 모델링',
-      directResponsibilities: [
-        '게임 기획',
-        '게임 아트',
-        'UI 디자인',
-        '아이콘 제작',
-        '3D 에셋 모델링',
-      ],
-      collaborationProcess:
-        '2인 팀(개발 1, 아트 1) 체제로 협업하며 게임 기획부터 게임 아트, UI 디자인, 아이콘 제작 및 3D 에셋 모델링까지 전반을 담당하여 개발을 완료했습니다.',
-      individualContribution:
-        '게임 기획, 게임 아트, UI 디자인, 아이콘 제작, 3D 에셋 모델링 담당 (40% 프로젝트 기여)',
-    },
-    visualGallery: dontGetCookedKoongyaVisualGallery,
-    projectAchievements: [],
-    developmentStatus: {
-      currentStatus: '개발 완료',
-      currentDescription:
-        '게임 시스템과 콘텐츠, UI 디자인, 아이콘 및 3D 에셋 제작 등 전반적인 게임 개발을 완료했습니다.',
-      upcomingMilestone: '',
-      roadmap: [],
-    },
-    process: [],
-    deliverables: [],
-    reflection: {
-      problemSolved: '',
-      learnings: '',
-      futureImprovements: '',
     },
   },
 ];
