@@ -9,7 +9,7 @@ interface Props {
 /**
  * 대표 썸네일 이미지 경로
  */
-const THUMBNAIL_IMAGE_SRC = '/images/Koongya/쿵야_썸네일.png';
+const THUMBNAIL_IMAGE_SRC = '/images/Koongya/쿵야_썸네일.png?v=2';
 
 export const DontGetCookedKoongyaArt: React.FC<Props> = ({
   className = '',
@@ -108,15 +108,15 @@ export const DontGetCookedKoongyaArt: React.FC<Props> = ({
             Don&apos;t get cooked, Koongya!
           </h4>
           <p className="text-[11px] font-mono text-[#8E939E]">
-            쿵야 레스토랑즈 IP · 프로토타입 개발 진행 중
+            쿵야 레스토랑즈 IP · 1:5 비대칭 서바이벌
           </p>
         </div>
       </div>
 
       {/* Bottom Minimal Metadata Strip */}
       <div className="relative z-10 pt-3 border-t border-[#232730] flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-[#8E939E]">
-        <span className="text-[#C5FA59]/90">GAME UI · ICON · 3D ASSET</span>
-        <span>PROTOTYPE BUILD</span>
+        <span className="text-[#C5FA59]/90">PLANNING · ART · UI · 3D ASSET</span>
+        <span>DEVELOPMENT COMPLETED</span>
       </div>
     </div>
   );

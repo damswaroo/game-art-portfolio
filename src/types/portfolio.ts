@@ -83,7 +83,7 @@ export interface PrototypeVideoItem {
   id: string;
   code: string;
   title: string;
-  roleLabel: string;
+  roleLabel?: string;
   description: string;
   youtubeUrl?: string;
   caption?: string;

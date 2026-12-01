@@ -78,9 +78,8 @@ export const ProjectDetailView: React.FC<Props> = ({
     project.prototypeVideos && project.prototypeVideos.length > 0
   );
   const shouldRenderVideo =
-    !hasPrototypeVideos &&
-    (project.category === 'Game Art' ||
-      Boolean(project.video?.src?.trim() || project.video?.youtubeUrl?.trim()));
+    project.category === 'Game Art' ||
+    Boolean(project.video?.src?.trim() || project.video?.youtubeUrl?.trim());
 
   // Visual Works Categories
   const visualCategories: VisualGalleryCategory[] = project.visualGallery || [];
@@ -227,22 +226,11 @@ export const ProjectDetailView: React.FC<Props> = ({
                 <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-[#F5F4F0] font-['Space_Grotesk']">
                   {project.title}
                 </h1>
-                {isDontGetCookedKoongya ? (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono font-semibold bg-[#17191E] text-[#F5F4F0] border border-[#F5F4F0]/40">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#F5F4F0]/90" aria-hidden="true" />
-                      <span>PROTOTYPE</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono font-semibold bg-[#17191E] text-[#F5F4F0] border border-[#F5F4F0]/40">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#F5F4F0]/90" aria-hidden="true" />
-                      <span>IN DEVELOPMENT</span>
-                    </span>
-                  </div>
-                ) : project.status ? (
+                {project.status && (
                   <span className="px-3 py-1 rounded-md text-xs font-mono font-semibold bg-[#C5FA59]/10 text-[#C5FA59] border border-[#C5FA59]/30">
                     {project.status}
                   </span>
-                ) : null}
+                )}
               </div>
             </FadeUp>
 
@@ -323,43 +311,6 @@ export const ProjectDetailView: React.FC<Props> = ({
             )}
           </div>
 
-          {/* 상세 소개 및 개발 진행 상태 (프로토타입 개발 중 프로젝트 전용) */}
-          {isDontGetCookedKoongya && (
-            <FadeUp delay={0.23} distance={20} duration={0.75}>
-              <div className="p-6 sm:p-7 rounded-xl bg-[#17191E] border border-[#272B33] space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#242833]">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#C5FA59] font-bold uppercase tracking-wider">
-                    <span>GAME OVERVIEW &amp; DEVELOPMENT STATUS</span>
-                  </div>
-                  {project.developmentStage && (
-                    <span className="text-xs font-mono text-[#F5F4F0] px-2.5 py-1 rounded bg-[#101114] border border-[#F5F4F0]/30">
-                      {project.developmentStage}
-                    </span>
-                  )}
-                </div>
-
-                <div className="space-y-3 text-sm sm:text-base text-[#D1D4DC] font-sans leading-relaxed break-keep">
-                  {project.overview.background.split('\n\n').map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            </FadeUp>
-          )}
-
-          {/* 프로토타입 플레이 영상 (세로 1열 중앙 정렬, 최대 너비 900px) */}
-          {hasPrototypeVideos && project.prototypeVideos && (
-            <FadeUp delay={0.24} distance={20} duration={0.8}>
-              <div className="pt-2">
-                <PrototypeVideosPlayer
-                  videos={project.prototypeVideos}
-                  projectId={project.id}
-                  projectTitle={project.title}
-                />
-              </div>
-            </FadeUp>
-          )}
-
           {/* 게임플레이 / 트레일러 영상 (모든 게임 프로젝트에 공통 16:9 플레이어 & 영구 등록 UI 적용) */}
           {shouldRenderVideo && (
             <FadeUp delay={0.24} distance={20} duration={0.8}>
@@ -368,6 +319,17 @@ export const ProjectDetailView: React.FC<Props> = ({
                   video={project.video}
                   projectId={project.id}
                   projectTitle={project.title}
+                  headerLabel={isDontGetCookedKoongya ? 'TRAILER' : undefined}
+                  placeholderTitle={
+                    isDontGetCookedKoongya
+                      ? `${project.title} 트레일러 영상 준비 중`
+                      : undefined
+                  }
+                  placeholderDescription={
+                    isDontGetCookedKoongya
+                      ? '트레일러 영상이 추후 업데이트될 예정입니다.'
+                      : undefined
+                  }
                 />
               </div>
             </FadeUp>
@@ -460,21 +422,22 @@ export const ProjectDetailView: React.FC<Props> = ({
                     emptyLabel={isDontGetCookedKoongya ? '추후 입력' : '미입력'}
                   />
                 )}
-
-                {/* Card 6 (Full Width): DEVELOPMENT STATUS (프로토타입 개발 중 프로젝트 전용) */}
-                {isDontGetCookedKoongya && project.developmentStage && (
-                  <div className="p-5 rounded-xl bg-[#17191E] border border-[#272B33] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:col-span-2">
-                    <span className="text-xs font-mono text-[#C5FA59] uppercase tracking-wider font-semibold">
-                      개발 상태
-                    </span>
-                    <div className="text-base sm:text-lg font-semibold text-[#F5F4F0] font-sans">
-                      {project.developmentStage}
-                    </div>
-                  </div>
-                )}
               </div>
             </FadeUp>
           </div>
+
+          {/* 게임 플레이 영상 목록 (트레일러 및 프로젝트 정보 카드 하단 배치) */}
+          {hasPrototypeVideos && project.prototypeVideos && (
+            <FadeUp delay={0.3} distance={20} duration={0.8}>
+              <div className="pt-4">
+                <PrototypeVideosPlayer
+                  videos={project.prototypeVideos}
+                  projectId={project.id}
+                  projectTitle={project.title}
+                />
+              </div>
+            </FadeUp>
+          )}
 
           {/* Koongya Dedicated Scope Panel */}
           {isKoongya && (
@@ -1589,6 +1552,65 @@ export const ProjectDetailView: React.FC<Props> = ({
                     ? cat.categoryCode.split('/')[1].trim()
                     : cat.categoryCode;
 
+                  const renderKoongyaGalleryCard = (
+                    img: (typeof images)[number],
+                    imgIdx: number,
+                    mediaAspectClass = 'aspect-[16/9] p-1.5 sm:p-2'
+                  ) => (
+                    <FadeUp
+                      key={img.id || img.src || imgIdx}
+                      delay={0.04 * (imgIdx % 6)}
+                      distance={15}
+                      duration={0.6}
+                      className="w-full h-full flex"
+                    >
+                      <div
+                        onClick={() =>
+                          setActiveModal({ categoryId: cat.id, imageIndex: imgIdx })
+                        }
+                        className="group relative rounded-xl bg-[#17191E] border border-[#272B33] overflow-hidden hover:border-[#C5FA59]/70 transition-all duration-300 cursor-pointer shadow-md hover:shadow-[#C5FA59]/10 flex flex-col w-full"
+                      >
+                        <div
+                          className={`relative w-full ${mediaAspectClass} bg-[#0E1015] overflow-hidden flex items-center justify-center`}
+                        >
+                          {(() => {
+                            const resolvedSrc = resolveAssetUrl(img.src);
+                            return failedImages[resolvedSrc] ? (
+                              <div className="flex flex-col items-center justify-center gap-2 text-center text-[#6E7380] px-3">
+                                <ImageIcon className="w-6 h-6 text-[#3E434E]" />
+                                <span className="text-[11px] font-mono break-keep">
+                                  {img.title || img.alt || cat.title}
+                                </span>
+                              </div>
+                            ) : (
+                              <img
+                                src={resolvedSrc}
+                                alt={img.alt || img.title || `${cat.title} ${imgIdx + 1}`}
+                                className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                                loading={isGifSource(resolvedSrc) ? 'eager' : 'lazy'}
+                                onError={() => markImageFailed(resolvedSrc)}
+                              />
+                            );
+                          })()}
+                          <div className="absolute inset-0 bg-[#C5FA59]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                          <div className="absolute bottom-3 right-3 z-10 p-1.5 rounded-lg bg-[#101114]/85 text-[#C5FA59] border border-[#2D313B] opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-1 group-hover:translate-y-0 shadow-md">
+                            <Maximize2 className="w-4 h-4" />
+                          </div>
+                        </div>
+
+                        {(img.title || img.description || img.caption) && (
+                          <div className="p-3 sm:p-3.5 flex-1 flex items-center justify-center text-center bg-[#17191E] border-t border-[#242833]">
+                            {img.title && (
+                              <h4 className="text-xs sm:text-[13px] leading-snug font-bold text-[#F5F4F0] font-sans group-hover:text-[#C5FA59] transition-colors break-keep [overflow-wrap:anywhere]">
+                                {img.title}
+                              </h4>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </FadeUp>
+                  );
+
                   return (
                     <div
                       key={cat.id}
@@ -1618,60 +1640,39 @@ export const ProjectDetailView: React.FC<Props> = ({
                         </div>
                       </FadeUp>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 items-stretch">
-                        {images.map((img, imgIdx) => (
-                          <FadeUp
-                            key={img.id || img.src || imgIdx}
-                            delay={0.04 * (imgIdx % 6)}
-                            distance={15}
-                            duration={0.6}
-                            className="w-full h-full flex"
-                          >
-                            <div
-                              onClick={() =>
-                                setActiveModal({ categoryId: cat.id, imageIndex: imgIdx })
-                              }
-                              className="group relative rounded-xl bg-[#17191E] border border-[#272B33] overflow-hidden hover:border-[#C5FA59]/70 transition-all duration-300 cursor-pointer shadow-md hover:shadow-[#C5FA59]/10 flex flex-col w-full"
-                            >
-                              <div className="relative w-full aspect-[16/9] p-1.5 sm:p-2 bg-[#0E1015] overflow-hidden flex items-center justify-center">
-                                {(() => {
-                                  const resolvedSrc = resolveAssetUrl(img.src);
-                                  return failedImages[resolvedSrc] ? (
-                                    <div className="flex flex-col items-center justify-center gap-2 text-center text-[#6E7380] px-3">
-                                      <ImageIcon className="w-6 h-6 text-[#3E434E]" />
-                                      <span className="text-[11px] font-mono break-keep">
-                                        {img.title || img.alt || cat.title}
-                                      </span>
-                                    </div>
-                                  ) : (
-                                    <img
-                                      src={resolvedSrc}
-                                      alt={img.alt || img.title || `${cat.title} ${imgIdx + 1}`}
-                                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                                      loading={isGifSource(resolvedSrc) ? 'eager' : 'lazy'}
-                                      onError={() => markImageFailed(resolvedSrc)}
-                                    />
-                                  );
-                                })()}
-                                <div className="absolute inset-0 bg-[#C5FA59]/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                                <div className="absolute bottom-3 right-3 z-10 p-1.5 rounded-lg bg-[#101114]/85 text-[#C5FA59] border border-[#2D313B] opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-1 group-hover:translate-y-0 shadow-md">
-                                  <Maximize2 className="w-4 h-4" />
-                                </div>
-                              </div>
-
-                              {(img.title || img.description || img.caption) && (
-                                <div className="p-3 sm:p-3.5 flex-1 flex items-center justify-center text-center bg-[#17191E] border-t border-[#242833]">
-                                  {img.title && (
-                                    <h4 className="text-xs sm:text-[13px] leading-snug font-bold text-[#F5F4F0] font-sans group-hover:text-[#C5FA59] transition-colors break-keep [overflow-wrap:anywhere]">
-                                      {img.title}
-                                    </h4>
-                                  )}
-                                </div>
+                      {cat.id === 'key-visual-logo-icon' ? (
+                        <div className="space-y-5 md:space-y-6">
+                          {/* 메인 이미지 — 갤러리 전체 가로 너비 대형 카드 */}
+                          {images[0] && (
+                            <div className="grid grid-cols-1">
+                              {renderKoongyaGalleryCard(
+                                images[0],
+                                0,
+                                'aspect-[1376/768] p-1.5 sm:p-2'
                               )}
                             </div>
-                          </FadeUp>
-                        ))}
-                      </div>
+                          )}
+
+                          {/* 아이콘 이미지 & 로고 이미지 — 메인 이미지 하단 2열 균등 배치 */}
+                          {images.length > 1 && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 items-stretch">
+                              {images.slice(1).map((img, subIdx) =>
+                                renderKoongyaGalleryCard(
+                                  img,
+                                  subIdx + 1,
+                                  'aspect-[3/2] p-3 sm:p-4'
+                                )
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 items-stretch">
+                          {images.map((img, imgIdx) =>
+                            renderKoongyaGalleryCard(img, imgIdx)
+                          )}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -1686,7 +1687,7 @@ export const ProjectDetailView: React.FC<Props> = ({
                     비주얼 작업물 갤러리 준비 중
                   </p>
                   <p className="text-xs sm:text-sm text-[#8E939E] leading-relaxed break-keep font-sans">
-                    현재 프로토타입 개발 단계로, 완성된 게임 UI · 아이콘 · 3D 에셋 디자인 작업물은 개발 진행에 맞춰 순차적으로 업데이트될 예정입니다.
+                    게임 기획 · 게임 아트 · UI 디자인 · 아이콘 제작 · 3D 에셋 모델링 작업물이 추후 업데이트될 예정입니다.
                   </p>
                 </div>
               </div>
