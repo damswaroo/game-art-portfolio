@@ -37,7 +37,7 @@ export const projectVideosData: Record<string, ProjectVideo> = {
     caption: '공 좀 키워오게 — GAMEPLAY / TRAILER',
   },
   'dont-get-cooked-koongya': {
-    youtubeUrl: 'https://youtu.be/KGvZbeWsVMI',
+    youtubeUrl: 'https://youtu.be/1wkTUSPG88k',
     caption: "Don't get cooked, Koongya! — TRAILER / GAMEPLAY",
     videos: [
       {
