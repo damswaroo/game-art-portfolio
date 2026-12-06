@@ -80,6 +80,7 @@ export const projectsData: Project[] = [
     thumbnailBadges: [
       { label: '2026 미래 게임잼 최우수상', type: 'award', date: '2026.09.13' },
       { label: 'INDIE-U 2026 · 대학부 우수상', type: 'award', date: '2026.11.25' },
+      { label: '한국게임학회 2026 추계학술발표대회 입상', type: 'award', date: '2026.12.05' },
       { label: 'G-STAR 2026 EXHIBITION', type: 'activity', date: '2026.11.18' },
       { label: 'STOVE INDIE BOOST LAB 등록 완료', type: 'activity' },
     ],
@@ -275,6 +276,14 @@ export const projectsData: Project[] = [
         badgeType: 'CONFIRMED',
         description:
           "2026년 11월 19일부터 22일까지 개최된 G-STAR 2026에 'Off The Record'를 출품하여 게임 전시 및 시연을 진행하였습니다.",
+      },
+      {
+        title: '한국게임학회 2026 추계학술발표대회',
+        badge: '입상 (공동저자)',
+        badgeType: 'AWARDED',
+        description:
+          "프로젝트 ‘OFF THE RECORD’로 (사)한국게임학회 2026 추계학술발표대회에서 공동저자로 입상했습니다.",
+        footer: '2026.12.05 · (사)한국게임학회',
       },
     ],
     developmentStatus: {

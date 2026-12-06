@@ -99,6 +99,27 @@ export const initialAchievements: Achievement[] = [
       },
     ],
   },
+  {
+    id: 'award-korea-game-society-2026',
+    category: 'AWARDS',
+    categoryLabel: '수상 경력',
+    title: '한국게임학회 2026 추계학술발표대회 입상',
+    organization: '(사)한국게임학회',
+    date: '2026.12.05',
+    year: 2026,
+    order: 5,
+    highlight: true,
+    awardDivision: '공동저자 수상',
+    description: '프로젝트 ‘OFF THE RECORD’로 한국게임학회 2026 추계학술발표대회 입상',
+    proofs: [
+      {
+        src: resolveAssetUrl('/certificates/2026추계학술대회_수상이미지.png'),
+        title: '한국게임학회 2026 추계학술발표대회 입상 발표 현장 (OFF THE RECORD)',
+        date: '2026.12.05',
+        alt: '한국게임학회 2026 추계학술발표대회 입상 발표 현장 - OFF THE RECORD (공동저자 수상)',
+      },
+    ],
+  },
 
   // 2순위: 주요 공모전 및 프로젝트 활동
   {
@@ -110,7 +131,7 @@ export const initialAchievements: Achievement[] = [
     date: '2026',
     isOngoing: true,
     year: 2026,
-    order: 5,
+    order: 6,
     statusBadges: ['결과 발표 대기'],
     description:
       '넷마블의 쿵야 IP를 활용한 로블록스 게임 콘텐츠 제작 공모전으로, 게임 개발 및 출품작 제출 완료 후 심사 결과 발표 대기 중',
@@ -129,7 +150,7 @@ export const initialAchievements: Achievement[] = [
     organization: '순천향대학교 SW융합대학',
     date: '2025 - 2026',
     year: 2026,
-    order: 6,
+    order: 7,
     description: 'SW융합대학 성적우수학생으로 3학기 연속 선정',
     details: [
       '2025학년도 1학기 (인증일: 2025.08.28)',
@@ -165,7 +186,7 @@ export const initialAchievements: Achievement[] = [
     organization: '순천향대학교',
     date: '2026.04.02',
     year: 2026,
-    order: 7,
+    order: 8,
     description:
       '학업 성적, 봉사활동 및 학교생활의 성실도를 종합적으로 평가하여 단과대별 여학생 1명에게 수여하는 전액 장학금 수혜',
     proofs: [
@@ -187,7 +208,7 @@ export const initialAchievements: Achievement[] = [
     organization: '충남콘텐츠진흥원',
     date: '2026.10.23',
     year: 2026,
-    order: 8,
+    order: 9,
     description:
       "충남글로벌게임센터 운영 '2026 미래 창작자 성장 과정'(2026년 4월~10월)에 삼유스튜디오 팀으로 참여하여 교육 과정 수료",
     proofs: [
@@ -207,7 +228,7 @@ export const initialAchievements: Achievement[] = [
     organization: '서울대학교 대학연대 지역인재양성 사업단',
     date: '2026.07.06 ~ 2026.07.10',
     year: 2026,
-    order: 9,
+    order: 10,
     description: '인간과 인터페이스의 관계를 다루는 디자인 실습 교육 이수',
     proofs: [
       {
@@ -228,7 +249,7 @@ export const initialAchievements: Achievement[] = [
     organization: '순천향대학교 총대의원회',
     date: '2025.04 & 2026.04',
     year: 2026,
-    order: 10,
+    order: 11,
     description: '2025년 및 2026년 순천향대학교 대의원 인준 및 대의원 활동',
     details: [
       '2025년도 대의원 인준 (2025.04.30)',
