@@ -81,7 +81,7 @@ export const projectsData: Project[] = [
       { label: '2026 미래 게임잼 최우수상', type: 'award', date: '2026.09.13' },
       { label: 'INDIE-U 2026 · 대학부 우수상', type: 'award', date: '2026.11.25' },
       { label: 'G-STAR 2026 EXHIBITION', type: 'activity', date: '2026.11.18' },
-      { label: 'STOVE INDIE BOOST LAB 등록 예정', type: 'activity' },
+      { label: 'STOVE INDIE BOOST LAB 등록 완료', type: 'activity' },
     ],
     team: '3U STUDIO (삼유스튜디오) · 3인 개발팀',
     teamMembers: [
@@ -102,6 +102,12 @@ export const projectsData: Project[] = [
       },
     ],
     video: projectVideosData['off-the-record'],
+    externalLinks: [
+      {
+        label: 'STOVE 인디 부스트랩',
+        url: 'https://store.onstove.com/ko/games/107064',
+      },
+    ],
     roleScope: '게임 아트 총괄 및 시각 리소스 제작',
     contributionRate: 40,
     summary: projectIntrosData['off-the-record'],
@@ -521,7 +527,7 @@ export const projectsData: Project[] = [
     ip: '넷마블 「쿵야 레스토랑즈」',
     developmentStage: '개발 완료',
     period: '2026.11',
-    tools: ['Adobe Illustrator', 'Generative AI', 'Roblox Studio'],
+    tools: ['Adobe Illustrator', 'Generative AI', 'Roblox Studio', 'Blender'],
     thumbnailBadges: [
       { label: '넷마블 NMB 공모전', type: 'activity' },
     ],

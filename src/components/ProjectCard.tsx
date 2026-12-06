@@ -97,7 +97,7 @@ export const ProjectCard: React.FC<Props> = ({
             <span className="font-mono text-[#6C7380]">{project.tools.length > 0 ? 'TOOLS:' : 'SCOPE:'}</span>
             <span className="text-[#F5F4F0] font-medium">
               {project.tools.length > 0
-                ? (project.id === 'grow-the-ball'
+                ? (project.id === 'grow-the-ball' || project.id === 'dont-get-cooked-koongya'
                     ? project.tools
                     : project.tools.slice(0, 3)
                   ).join(' · ')
