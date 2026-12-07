@@ -611,7 +611,7 @@ export const projectsData: Project[] = [
     category: 'Game Art',
     subCategory: '기획 / 3D 에셋 제작(모델링)',
     period: '2025.04 – 2025.05 (2개월)',
-    tools: ['Blender', 'Unity', 'MediaPipe'],
+    tools: ['Blender', 'Unity', 'iOS ARKit'],
     thumbnailBadges: [
       {
         label: '2025 한국디지털콘텐츠학회 대학생 논문경진대회 동상',
